@@ -101,6 +101,11 @@
 .locked-tooltip.visual-active-effects {
   padding: 0;
   overflow: hidden auto;
+  /* Cap at the viewport so core TooltipManager can clamp the tooltip fully
+     on-screen (a taller-than-viewport tooltip gets a negative top and its
+     start becomes unreachable); the overflow rule above then provides the
+     scrollbar. 10px = 2x core TOOLTIP_MARGIN_PX. */
+  max-height: calc(100vh - 10px);
   max-width: var(--visual-active-effects-max-width);
   min-width: var(--visual-active-effects-max-width);
   filter: var(--vae-dropshadow);
